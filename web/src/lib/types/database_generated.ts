@@ -118,54 +118,72 @@ export type Database = {
           calling_figures: Json | null
           created_at: string
           cues: Json | null
+          dance_type: Database["public"]["Enums"]["dance_type"] | null
           dance_type_id: number | null
           difficulty: number | null
           figures: Json
+          formation: Database["public"]["Enums"]["formation"] | null
           formation_id: number | null
           id: string
           notes: string | null
           place_in_program: string | null
+          progression: Database["public"]["Enums"]["progression"] | null
           progression_id: number | null
           share_token: string
           title: string
+          updated_at: string
           url: string | null
           user_id: string
+          versions: Json
+          videos: Json
           walkthrough: string | null
         }
         Insert: {
           calling_figures?: Json | null
           created_at?: string
           cues?: Json | null
+          dance_type?: Database["public"]["Enums"]["dance_type"] | null
           dance_type_id?: number | null
           difficulty?: number | null
           figures?: Json
+          formation?: Database["public"]["Enums"]["formation"] | null
           formation_id?: number | null
           id?: string
           notes?: string | null
           place_in_program?: string | null
+          progression?: Database["public"]["Enums"]["progression"] | null
           progression_id?: number | null
           share_token?: string
           title: string
+          updated_at?: string
           url?: string | null
           user_id?: string
+          versions?: Json
+          videos?: Json
           walkthrough?: string | null
         }
         Update: {
           calling_figures?: Json | null
           created_at?: string
           cues?: Json | null
+          dance_type?: Database["public"]["Enums"]["dance_type"] | null
           dance_type_id?: number | null
           difficulty?: number | null
           figures?: Json
+          formation?: Database["public"]["Enums"]["formation"] | null
           formation_id?: number | null
           id?: string
           notes?: string | null
           place_in_program?: string | null
+          progression?: Database["public"]["Enums"]["progression"] | null
           progression_id?: number | null
           share_token?: string
           title?: string
+          updated_at?: string
           url?: string | null
           user_id?: string
+          versions?: Json
+          videos?: Json
           walkthrough?: string | null
         }
         Relationships: [
@@ -347,6 +365,7 @@ export type Database = {
           location: string | null
           notes: string | null
           share_token: string
+          updated_at: string
           user_id: string
         }
         Insert: {
@@ -356,6 +375,7 @@ export type Database = {
           location?: string | null
           notes?: string | null
           share_token?: string
+          updated_at?: string
           user_id?: string
         }
         Update: {
@@ -365,6 +385,7 @@ export type Database = {
           location?: string | null
           notes?: string | null
           share_token?: string
+          updated_at?: string
           user_id?: string
         }
         Relationships: []
@@ -426,6 +447,33 @@ export type Database = {
         }
         Relationships: []
       }
+      user_table_preferences: {
+        Row: {
+          column_state: Json
+          created_at: string
+          id: string
+          table_name: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          column_state?: Json
+          created_at?: string
+          id?: string
+          table_name: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          column_state?: Json
+          created_at?: string
+          id?: string
+          table_name?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       vibes: {
         Row: {
           created_at: string
@@ -456,7 +504,37 @@ export type Database = {
       get_shared_program: { Args: { token: string }; Returns: Json }
     }
     Enums: {
-      [_ in never]: never
+      dance_type: "Contra" | "Square" | "ECD" | "Mixer" | "Other"
+      formation:
+        | "Duple Minor - Improper"
+        | "Duple Minor - Becket"
+        | "Duple Minor - Becket CCW"
+        | "Duple Minor"
+        | "Duple Minor - Proper"
+        | "Duple Minor - Indecent"
+        | "Duple Minor - Reverse progression improper"
+        | "Duple Minor - Progressed improper"
+        | "Duple Minor - Cross"
+        | "Duple Minor - Other"
+        | "Triple Minor"
+        | "Three Facing Three"
+        | "Four Facing Four"
+        | "Solo"
+        | "Singlet"
+        | "Doublet"
+        | "Triplet"
+        | "Quadruplet"
+        | "Longways: 5+ couples"
+        | "Other Longways"
+        | "Circle Mixer"
+        | "Circle of Threesomes"
+        | "Sicilian Circle"
+        | "Scatter Mixer"
+        | "Grid Contra"
+        | "Grid Square"
+        | "Zia"
+        | "other"
+      progression: "Single" | "Double" | "Triple" | "None" | "Other"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -586,6 +664,39 @@ export const Constants = {
     Enums: {},
   },
   public: {
-    Enums: {},
+    Enums: {
+      dance_type: ["Contra", "Square", "ECD", "Mixer", "Other"],
+      formation: [
+        "Duple Minor - Improper",
+        "Duple Minor - Becket",
+        "Duple Minor - Becket CCW",
+        "Duple Minor",
+        "Duple Minor - Proper",
+        "Duple Minor - Indecent",
+        "Duple Minor - Reverse progression improper",
+        "Duple Minor - Progressed improper",
+        "Duple Minor - Cross",
+        "Duple Minor - Other",
+        "Triple Minor",
+        "Three Facing Three",
+        "Four Facing Four",
+        "Solo",
+        "Singlet",
+        "Doublet",
+        "Triplet",
+        "Quadruplet",
+        "Longways: 5+ couples",
+        "Other Longways",
+        "Circle Mixer",
+        "Circle of Threesomes",
+        "Sicilian Circle",
+        "Scatter Mixer",
+        "Grid Contra",
+        "Grid Square",
+        "Zia",
+        "other",
+      ],
+      progression: ["Single", "Double", "Triple", "None", "Other"],
+    },
   },
 } as const

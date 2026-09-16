@@ -421,6 +421,7 @@ export const DanceEditMode = ({ dance, onCancel, figureMode: initialFigureMode =
                 value={formData.notes ?? ''}
                 onChange={v => update('notes', v)}
                 underline={false}
+                contentFormat='html'
               />
             </Suspense>
           </Box>

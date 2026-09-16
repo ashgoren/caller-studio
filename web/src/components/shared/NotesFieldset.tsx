@@ -17,7 +17,7 @@ export const NotesFieldset = ({ notes }: { notes: string | null }) => {
         Notes
       </Typography>
       <Suspense fallback={null}>
-        <RichTextEditor value={notes} editable={false} />
+        <RichTextEditor value={notes} editable={false} contentFormat='html' />
       </Suspense>
     </Box>
   );

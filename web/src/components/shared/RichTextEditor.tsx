@@ -15,13 +15,29 @@ interface Props {
   autoFocus?: boolean;
   toolbar?: boolean;
   onEditorReady?: (editor: Editor | null) => void;
+  // 'markdown' (the default) keeps every existing field working exactly as
+  // it does today - only fields the rebuild has migrated to HTML (program/
+  // dance notes, walkthrough, cues notes) pass 'html' explicitly. Per-cell
+  // cue grid content isn't affected either way - it's never edited through
+  // this component at all.
+  contentFormat?: 'markdown' | 'html';
 }
 
 // Load the StarterKit (bold, italic, etc) & Markdown extensions
-const EXTENSIONS = [
+const MARKDOWN_EXTENSIONS = [
   StarterKit,
   Markdown.configure({ markedOptions: { breaks: true } }),
 ];
+
+// Fields already migrated to HTML skip the Markdown extension entirely,
+// rather than just ignoring its output - loading it anyway would silently
+// re-serialize real HTML content back into Markdown syntax on every edit
+// (its getMarkdown()/contentType:'markdown' machinery doesn't know or care
+// that the stored value is meant to stay HTML), which is exactly the bug
+// this content-format split exists to prevent. StarterKit's own bold/
+// italic/etc already provide the same markdown-shortcut typing shortcuts,
+// so nothing is lost by not loading Markdown here.
+const HTML_EXTENSIONS = [StarterKit];
 
 // Styles applied to the editor in both edit & view modes
 const PROSE_SX = {
@@ -57,19 +73,34 @@ export const RichTextToolbar = ({ editor }: { editor: Editor | null }) => {
   );
 };
 
-export const RichTextEditor = ({ value, onChange, editable = true, label, minHeight = 120, underline = true, autoFocus = false, toolbar = true, onEditorReady }: Props) => {
+export const RichTextEditor = ({ value, onChange, editable = true, label, minHeight = 120, underline = true, autoFocus = false, toolbar = true, onEditorReady, contentFormat = 'markdown' }: Props) => {
   const [focused, setFocused] = useState(false);
+  const isHtml = contentFormat === 'html';
 
   // Read-only viewers must recreate on value change to pick up external updates (tiptap only
   // patches options in place otherwise); editable instances must not, or typing resets the cursor.
   const editor = useEditor({
-    extensions: EXTENSIONS,
+    extensions: isHtml ? HTML_EXTENSIONS : MARKDOWN_EXTENSIONS,
     content: value,
-    contentType: 'markdown',
+    // contentType only has meaning to the Markdown extension itself (it
+    // reads this to decide how to parse `content`) - omitted entirely in
+    // HTML mode, where that extension isn't loaded, so Tiptap's own default
+    // HTML content handling applies instead.
+    ...(isHtml ? {} : { contentType: 'markdown' as const }),
     editable,
     autofocus: autoFocus ? 'start' : false,
     onUpdate: ({ editor }) => {
-      onChange?.(editor.getMarkdown());
+      if (isHtml) {
+        // getHTML() on an empty document returns the literal string
+        // "<p></p>", not "" - written as '' instead, matching this app's
+        // own existing empty-value convention (what getMarkdown() already
+        // produces for an empty doc) rather than introducing a second,
+        // different "empty" representation the rebuild's own EditableRichText
+        // doesn't know to treat the same way.
+        onChange?.(editor.isEmpty ? '' : editor.getHTML());
+      } else {
+        onChange?.(editor.getMarkdown());
+      }
     },
     onFocus: () => setFocused(true),
     onBlur: () => setFocused(false),

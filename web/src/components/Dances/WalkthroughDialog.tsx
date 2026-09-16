@@ -131,7 +131,7 @@ export const WalkthroughDialog = ({ open, onClose, dance, onSave, onOpenCues }: 
               </Box>
               <Box sx={{ flex: 1, overflow: 'auto', minHeight: 0 }}>
                 <Suspense fallback={<CircularProgress size={24} />}>
-                  <RichTextEditor key='edit' value={draft} onChange={setDraft} underline={false} autoFocus toolbar={false} onEditorReady={setEditor} />
+                  <RichTextEditor key='edit' value={draft} onChange={setDraft} underline={false} autoFocus toolbar={false} onEditorReady={setEditor} contentFormat='html' />
                 </Suspense>
               </Box>
             </Box>
@@ -142,7 +142,7 @@ export const WalkthroughDialog = ({ open, onClose, dance, onSave, onOpenCues }: 
               </Box>
               <Box sx={{ fontFamily: 'system-ui, -apple-system, sans-serif', fontSize: { xs: '0.9rem', sm: '1.05rem' }, lineHeight: 1.7 }}>
                 <Suspense fallback={null}>
-                  <RichTextEditor key='view' value={dance.walkthrough ?? ''} editable={false} />
+                  <RichTextEditor key='view' value={dance.walkthrough ?? ''} editable={false} contentFormat='html' />
                 </Suspense>
               </Box>
             </Box>

@@ -164,7 +164,7 @@ export const CuesDialog = ({ open, onClose, dance, onSave, autoStartTimer, nextD
     <Box component='fieldset' sx={{ border: 1, borderColor: 'divider', borderRadius: 1, px: 2, pt: 1, pb: 2 }}>
       <Typography component='legend' variant='caption' color='text.secondary' sx={{ fontWeight: 600, textTransform: 'uppercase', fontSize: '0.68rem', letterSpacing: 0.5, px: 0.5 }}>Notes</Typography>
       <Suspense fallback={<CircularProgress size={24} />}>
-        <RichTextEditor value={draft?.notes ?? ''} onChange={handleNotesChange} underline={false} minHeight={minHeight} />
+        <RichTextEditor value={draft?.notes ?? ''} onChange={handleNotesChange} underline={false} minHeight={minHeight} contentFormat='html' />
       </Suspense>
     </Box>
   );

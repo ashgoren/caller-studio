@@ -97,7 +97,7 @@ export const CueNotesView = ({ notes, sx }: { notes?: string | null; sx?: object
   return (
     <Box sx={{ mb: 2, ...sx }}>
       <Suspense fallback={null}>
-        <RichTextEditor value={notes} editable={false} />
+        <RichTextEditor value={notes} editable={false} contentFormat='html' />
       </Suspense>
     </Box>
   );

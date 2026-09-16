@@ -220,6 +220,7 @@ export const ProgramEditMode = ({ program, onCancel }: { program?: Program; onCa
             label='Notes'
             value={formData.notes ?? ''}
             onChange={v => update('notes', v)}
+            contentFormat='html'
           />
         </Suspense>
       </Stack>

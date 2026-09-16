@@ -160,7 +160,7 @@ export const DancePrintPortals = ({
                 <PrintHeader title={title} figuresLabel={figuresLabel} choreographerNames={choreographerNames} />
                 <div className='print-walkthrough-content' style={{ fontSize: '11pt', lineHeight: 1.4 }}>
                   <Suspense fallback={null}>
-                    <RichTextEditor value={dance.walkthrough} editable={false} />
+                    <RichTextEditor value={dance.walkthrough} editable={false} contentFormat='html' />
                   </Suspense>
                 </div>
               </div>
