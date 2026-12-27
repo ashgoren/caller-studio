@@ -45,4 +45,7 @@ export const negativeOperators = ['!=', 'doesNotContain', 'doesNotBeginWith', 'd
 export const textOperators = ['=', '!=', 'contains', 'doesNotContain', 'beginsWith', 'doesNotBeginWith', 'endsWith', 'doesNotEndWith', 'null', 'notNull'];
 export const numberOperators = ['=', '!=', '>', '>=', '<', '<=', 'between', 'notBetween', 'null', 'notNull'];
 export const booleanOperators = ['=', '!='];
+// For fields where only filled-in vs. empty matters, not the content itself
+// (e.g. cues is a JSON object, so text comparisons don't apply to it).
+export const presenceOperators = ['notNull', 'null'];
 export const dateOperators = ['=', '!=', '>', '>=', '<', '<=', 'between', 'notBetween', 'null', 'notNull'];

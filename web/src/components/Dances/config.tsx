@@ -238,6 +238,8 @@ export const queryFields = [
   { name: 'progression', label: 'Progression', inputType: 'string' },
   { name: 'difficulty', label: 'Difficulty', inputType: 'number' },
   { name: 'notes', label: 'Notes', inputType: 'string' },
+  { name: 'walkthrough', label: 'Walkthrough', inputType: 'presence' },
+  { name: 'cues', label: 'Cues', inputType: 'presence' },
   { name: 'place_in_program', label: 'Place in Program', inputType: 'string' },
   { name: 'programNames', label: 'Programs', inputType: 'string' },
 ];

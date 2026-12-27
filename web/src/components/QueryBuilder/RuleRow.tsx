@@ -5,7 +5,7 @@ import DragIndicator from '@mui/icons-material/DragIndicator';
 import { DatePicker } from '@mui/x-date-pickers';
 import { format, parseISO } from 'date-fns';
 import { useSortable } from '@dnd-kit/react/sortable';
-import { operators, textOperators, numberOperators, booleanOperators, dateOperators } from './constants';
+import { operators, textOperators, numberOperators, booleanOperators, dateOperators, presenceOperators } from './constants';
 import { isFigureRule, newFieldRule, newFigureRule } from '@/lib/fieldFilter';
 import type { FilterRule, FieldRule, Field } from '@/lib/types/fieldFilter';
 
@@ -16,11 +16,15 @@ const getOperatorsForType = (inputType: string) => {
   if (inputType === 'number') return operators.filter(op => numberOperators.includes(op.name));
   if (inputType === 'boolean') return operators.filter(op => booleanOperators.includes(op.name));
   if (inputType === 'date') return operators.filter(op => dateOperators.includes(op.name));
+  if (inputType === 'presence') return operators.filter(op => presenceOperators.includes(op.name));
   return operators;
 };
 
-const getDefaultOperatorForType = (inputType: string): string =>
-  inputType === 'string' ? 'contains' : '=';
+const getDefaultOperatorForType = (inputType: string): string => {
+  if (inputType === 'string') return 'contains';
+  if (inputType === 'presence') return 'notNull';
+  return '=';
+};
 
 const ValueInput = ({ rule, fields, onChange }: { rule: FieldRule; fields: Field[]; onChange: (rule: FieldRule) => void }) => {
   const fieldDef = fields.find(f => f.name === rule.field);
